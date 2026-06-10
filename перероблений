@@ -1,0 +1,183 @@
+#include <iostream>
+#include <locale>
+
+using namespace std;
+
+void averageNumbers()
+{
+int size;
+
+
+cout << "Vvedit rozmir masyvu: ";
+cin >> size;
+
+int* arr = new int[size];
+
+cout << "Vvedit elementy masyvu:\n";
+
+for (int i = 0; i < size; i++)
+{
+    cin >> arr[i];
+}
+
+int evenSum = 0;
+int oddSum = 0;
+int evenCount = 0;
+int oddCount = 0;
+
+for (int i = 0; i < size; i++)
+{
+    if (arr[i] % 2 == 0)
+    {
+        evenSum += arr[i];
+        evenCount++;
+    }
+    else
+    {
+        oddSum += arr[i];
+        oddCount++;
+    }
+}
+
+if (evenCount > 0)
+{
+    cout << "Serednie parnykh elementiv: "
+         << (double)evenSum / evenCount << endl;
+}
+else
+{
+    cout << "Parni elementy vidsutni.\n";
+}
+
+if (oddCount > 0)
+{
+    cout << "Serednie neparnykh elementiv: "
+         << (double)oddSum / oddCount << endl;
+}
+else
+{
+    cout << "Neparni elementy vidsutni.\n";
+}
+
+delete[] arr;
+
+
+}
+
+void maxElement()
+{
+int size;
+
+
+cout << "Vvedit rozmir masyvu: ";
+cin >> size;
+
+int* arr = new int[size];
+
+cout << "Vvedit elementy masyvu:\n";
+
+for (int i = 0; i < size; i++)
+{
+    cin >> arr[i];
+}
+
+int max = arr[0];
+
+for (int i = 1; i < size; i++)
+{
+    if (arr[i] > max)
+    {
+        max = arr[i];
+    }
+}
+
+cout << "Maksymalnyi element: " << max << endl;
+
+delete[] arr;
+
+
+}
+
+void replaceNegative()
+{
+int size;
+
+
+cout << "Vvedit rozmir masyvu: ";
+cin >> size;
+
+int* arr = new int[size];
+
+cout << "Vvedit elementy masyvu:\n";
+
+for (int i = 0; i < size; i++)
+{
+    cin >> arr[i];
+}
+
+for (int i = 0; i < size; i++)
+{
+    if (arr[i] < 0)
+    {
+        arr[i] = 0;
+    }
+}
+
+cout << "Masyv pislia zaminy:\n";
+
+for (int i = 0; i < size; i++)
+{
+    cout << arr[i] << " ";
+}
+
+cout << endl;
+
+delete[] arr;
+
+
+}
+
+int main()
+{
+int choice;
+
+
+do
+{
+    cout << "\n========== MENU ==========\n";
+    cout << "1. Serednie parnykh ta neparnykh\n";
+    cout << "2. Poshuk maksymalnoho elementa\n";
+    cout << "3. Zamina vidiemnykh chysel na 0\n";
+    cout << "0. Vykhid\n";
+    cout << "Vash vybir: ";
+
+    cin >> choice;
+
+    switch (choice)
+    {
+        case 1:
+            averageNumbers();
+            break;
+
+        case 2:
+            maxElement();
+            break;
+
+        case 3:
+            replaceNegative();
+            break;
+
+        case 0:
+            cout << "Programu zaversheno.\n";
+            break;
+
+        default:
+            cout << "Nepravylnyi vybir.\n";
+    }
+
+} while (choice != 0);
+
+return 0;
+
+
+}
